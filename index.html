@@ -61,7 +61,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .tabs{flex:none;display:flex;background:#163a5a;padding:6px 8px 0;gap:4px}
 .tabs button{flex:1;border:0;background:transparent;color:#cfdbe8;font:inherit;font-size:15px;font-weight:500;padding:10px 6px;border-radius:10px 10px 0 0;cursor:pointer}
 .tabs button.on{background:var(--accent);color:#fff;font-weight:700}
-@media (max-width:480px){.tabs .tlong{display:none}}
+@media (max-width:480px){.tabs .tlong{display:none}.tabs button{font-size:13.5px;padding:9px 2px;white-space:nowrap}}
 .swiper{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .swiper::-webkit-scrollbar{display:none}
 .panel{flex:0 0 100%;width:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
@@ -332,6 +332,24 @@ table.wtab{min-width:760px}
  #p2 .ritem .mv2{display:none}
  #p2 .ritem:focus-within .mv2{display:flex;flex-direction:row;grid-column:1;grid-row:3;opacity:1}
 }
+/* ===== 메모장 ===== */
+#pm main{max-width:760px}
+.madd{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.madd textarea{width:100%;min-height:64px;padding:12px;border-radius:12px;font:inherit;font-size:16px;line-height:1.5;resize:vertical;background:var(--hl);border:1px solid #f3dca0}
+.madd .rbtn{margin:0;height:64px;padding:0 20px}
+.mtools{display:flex;align-items:center;gap:10px;margin:12px 0 8px}
+.mtools input{flex:1;max-width:260px;background:#fff;padding:7px 10px;font-size:14px}
+.mtools span{font-size:12px;color:var(--muted);margin-left:auto}
+.mcard{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;margin-bottom:8px}
+.mcard.pin{border-color:#ffc9a8;background:#fff6ee}
+.mcard textarea{grid-column:1/-1;width:100%;border:1px solid transparent;background:transparent;font:inherit;font-size:15.5px;line-height:1.55;resize:none;padding:2px 4px;border-radius:8px;color:var(--ink)}
+.mcard textarea:focus{background:#fff;border-color:var(--accent);outline:0}
+.mcard .mt{font-size:12px;color:var(--muted);align-self:center}
+.mcard .mb{display:flex;gap:2px;align-items:center}
+.mcard .mb button{border:0;background:none;cursor:pointer;font-size:15px;padding:2px 6px;color:#b8aea6}
+.mcard .mb button[data-mpin]{filter:grayscale(1);opacity:.35}.mcard .mb button.on{filter:none;opacity:1}
+.mempty{color:var(--muted);font-size:14px;text-align:center;padding:24px 0}
+@media (max-width:640px){.madd{grid-template-columns:1fr}.madd .rbtn{height:42px}}
 #reqPrintView{display:none}
 /* ----- 업체용 화면: 집 정보·실측·링크 버튼만 숨김, 나머지는 부부용과 똑같이 고칠 수 있음 ----- */
 .vendor .tabs,.vendor .dots,.vendor #p0,.vendor #p1,.vendor #r-meas,.vendor [data-show="r-meas"],.vendor #r-home,.vendor [data-show="r-home"],.vendor #r-notes,.vendor [data-show="r-notes"],.vendor #r-qs,.vendor [data-show="r-qs"],.vendor #reqLink,.vendor #reqCopy,.vendor #reqPrint,.vendor .reqbtns,.vendor #reqSum,.vendor .reqbar{display:none!important}
